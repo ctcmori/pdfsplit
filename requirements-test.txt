@@ -1,0 +1,77 @@
+# テスト実行に必要な追加パッケージ
+# 本番環境のrequirements.txtに加えて以下をインストールしてください
+
+# テストフレームワーク
+pytest>=8.4.0
+pytest-cov>=7.0.0
+pytest-mock>=3.15.0
+
+# テストカバレッジ
+coverage>=7.10.0
+
+# パフォーマンス監視（パフォーマンステスト用）
+psutil>=7.0.0
+
+# テストユーティリティ
+parameterized>=0.9.0
+freezegun>=1.5.0  # 時間のモック用
+
+# 日時処理（テスト用）
+python-dateutil>=2.9.0
+
+# 開発用ツール
+# black: Pythonコードフォーマッター
+black>=25.1.0
+
+# flake8: コード品質チェックツール
+flake8>=7.3.0
+
+# isort: import文ソート
+isort>=6.0.0
+
+# mypy: 静的型チェックツール
+mypy>=1.17.0
+mypy-extensions>=1.1.0
+
+# 型チェック拡張
+typing-extensions>=4.15.0
+
+# ユーティリティ
+# click: CLIツール作成用
+click>=8.2.0
+
+# iniconfig: 設定ファイル処理
+iniconfig>=2.1.0
+
+# packaging: パッケージ管理ユーティリティ
+packaging>=25.0.0
+
+# pathspec: パス仕様処理
+pathspec>=0.12.0
+
+# pluggy: プラグインシステム
+pluggy>=1.6.0
+
+# pycodestyle: PEP8スタイルチェック
+pycodestyle>=2.14.0
+
+# pyflakes: 静的解析ツール
+pyflakes>=3.4.0
+
+# Pygments: シンタックスハイライト
+Pygments>=2.19.0
+
+# six: Python 2/3互換性ライブラリ
+six>=1.17.0
+
+# 描画/レポート用プロットライブラリ（テストで必要）
+matplotlib>=3.8.0
+seaborn>=0.12.0
+
+# 注意事項:
+# - パフォーマンステストを実行する場合はpsutilが必要です
+# - 全テストを実行する場合は上記全パッケージをインストールしてください
+# - 基本的な統合テストのみの場合はpytest関連のみで充分です
+
+# インストール例:
+# pip install -r requirements.txt -r requirements-test.txt

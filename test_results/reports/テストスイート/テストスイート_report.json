@@ -1,0 +1,91 @@
+{
+  "metadata": {
+    "generated_at": "2025-09-15T21:59:45.244051",
+    "suite_name": "テストスイート",
+    "total_tests": 1,
+    "generator_version": "1.0.0"
+  },
+  "benchmark": {
+    "overall_score": 0.5800000000000001,
+    "accuracy_score": 0.0,
+    "confidence_score": 0.9,
+    "performance_score": 1.0,
+    "reliability_score": 1.0,
+    "grade": "D",
+    "recommendations": [
+      "精度向上のため、前処理パラメータの調整を検討してください",
+      "medium品質の画像で精度が低下しています"
+    ]
+  },
+  "analysis": {
+    "confidence": {
+      "mean_confidence": 0.9,
+      "median_confidence": 0.9,
+      "std_confidence": 0.0,
+      "min_confidence": 0.9,
+      "max_confidence": 0.9,
+      "confidence_distribution": {
+        "極低": 0,
+        "低": 0,
+        "中": 0,
+        "高": 0,
+        "極高": 1
+      },
+      "low_confidence_threshold": 0.5,
+      "low_confidence_count": 0
+    },
+    "performance": {
+      "mean_execution_time": 1.0,
+      "median_execution_time": 1.0,
+      "std_execution_time": 0.0,
+      "min_execution_time": 1.0,
+      "max_execution_time": 1.0,
+      "throughput_per_second": 1.0,
+      "memory_usage_stats": {}
+    },
+    "quality_impact": {
+      "accuracy_by_quality": {},
+      "confidence_by_quality": {},
+      "performance_by_quality": {},
+      "error_rate_by_quality": {}
+    }
+  },
+  "statistics": {
+    "total_tests": 1,
+    "successful_tests": 1,
+    "failed_tests": 0,
+    "success_rate": 1.0,
+    "average_accuracy": 0.0,
+    "average_execution_time": 1.0,
+    "total_execution_time": 1.0
+  },
+  "raw_data": {
+    "test_results": [
+      {
+        "test_id": "test",
+        "config": {
+          "test_type": "accuracy",
+          "image_quality": "medium",
+          "processing_mode": "default",
+          "language": "jpn",
+          "timeout": 30.0
+        },
+        "accuracy": 0.0,
+        "confidence": 0.9,
+        "execution_time": 1.0,
+        "memory_usage": null,
+        "error_message": null,
+        "timestamp": 1757941185.052401
+      }
+    ]
+  },
+  "results": [
+    {
+      "test_id": "test",
+      "accuracy": 0.0,
+      "confidence": 0.9,
+      "execution_time": 1.0,
+      "status": true
+    }
+  ]
+}

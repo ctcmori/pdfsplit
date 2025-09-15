@@ -1,0 +1,57 @@
+# MANIFEST.in - パッケージに含めるファイルを指定
+
+# ドキュメントファイル
+include README.md
+include LICENSE
+include CHANGELOG.md
+include config.json.template
+include requirements.txt
+include requirements-test.txt
+
+# 設定ファイル
+include pyproject.toml
+include setup.py
+
+# ドキュメントディレクトリ
+recursive-include docs *.md *.txt *.rst
+
+# テストファイル（開発者向け）
+recursive-include tests *.py
+
+# ソースコード内の非Pythonファイル
+recursive-include src *.json *.txt *.md *.yml *.yaml
+
+# 除外するファイル
+exclude .gitignore
+exclude .env
+exclude .env.example
+
+# 除外するディレクトリ
+prune .git
+prune .github
+prune .vscode
+prune __pycache__
+prune *.egg-info
+prune build
+prune dist
+prune .pytest_cache
+prune .mypy_cache
+prune htmlcov
+prune .coverage
+prune .spec-workflow
+
+# 一時ファイルとバックアップファイルを除外
+global-exclude *.pyc
+global-exclude *.pyo
+global-exclude *.pyd
+global-exclude __pycache__
+global-exclude *.so
+global-exclude .DS_Store
+global-exclude *~
+global-exclude *.bak
+global-exclude *.swp
+global-exclude *.log
+
+# 特定の設定ファイルのみ含める
+include config.json.template
+exclude config.json

@@ -1,0 +1,108 @@
+# Docker Compose設定ファイル
+# PDF Splitter アプリケーションの開発・運用環境
+
+version: '3.8'
+
+services:
+  # PDF Splitter メインアプリケーション
+  pdf-splitter:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pdf-splitter-app
+    restart: unless-stopped
+    volumes:
+      # 入力ディレクトリ（ホストの./input を コンテナの/app/input にマウント）
+      - ./input:/app/input:rw
+      # 出力ディレクトリ（ホストの./output を コンテナの/app/output にマウント）
+      - ./output:/app/output:rw
+      # ログディレクトリ（ホストの./logs を コンテナの/app/logs にマウント）
+      - ./logs:/app/logs:rw
+      # 設定ディレクトリ（ホストの設定ファイルをマウント）
+      - ./config.json:/app/config.json:ro
+    environment:
+      # 環境変数
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+      - OCR_LANGUAGE=jpn+eng
+    # ヘルスチェック
+    healthcheck:
+      test: ["CMD", "python", "-c", "from src.service.pdf_splitter_service import PDFSplitterService; service = PDFSplitterService(); print('健康状態: OK')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    # メモリ制限
+    mem_limit: 1g
+    # CPU制限  
+    cpus: '1.0'
+
+  # 開発用サービス（テスト実行など）
+  pdf-splitter-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pdf-splitter-dev
+    volumes:
+      # 開発時はソースコードもマウント
+      - .:/app:rw
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DEVELOPMENT=1
+    command: /bin/bash
+    stdin_open: true
+    tty: true
+    profiles:
+      - dev
+
+  # テスト実行用サービス
+  pdf-splitter-test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pdf-splitter-test
+    volumes:
+      - .:/app:rw
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TESTING=1
+    command: python -m pytest tests/ -v
+    profiles:
+      - test
+
+# ボリューム定義
+volumes:
+  pdf_input:
+    driver: local
+  pdf_output:
+    driver: local
+  pdf_logs:
+    driver: local
+
+# ネットワーク定義
+networks:
+  default:
+    name: pdf-splitter-network
+
+# 使用例：
+#
+# 基本実行:
+#   docker-compose up pdf-splitter
+#
+# 開発モード:
+#   docker-compose --profile dev up pdf-splitter-dev
+#
+# テスト実行:
+#   docker-compose --profile test up pdf-splitter-test
+#
+# バックグラウンド実行:
+#   docker-compose up -d pdf-splitter
+#
+# ログ確認:
+#   docker-compose logs -f pdf-splitter
+#
+# 停止:
+#   docker-compose down
+#
+# ボリューム削除:
+#   docker-compose down -v

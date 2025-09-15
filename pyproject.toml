@@ -1,0 +1,151 @@
+[build-system]
+requires = ["setuptools>=65.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf-splitter"
+version = "1.0.0"
+description = "スキャナPDF自動分割ツール - OCR対応バッチアプリケーション"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "PDF分割アプリケーション開発チーム", email = "dev@example.com"}
+]
+keywords = ["pdf", "ocr", "split", "scanner", "batch", "tesseract"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Office/Business",
+    "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+    "Topic :: Text Processing",
+    "Topic :: Utilities",
+    "Natural Language :: Japanese",
+    "Natural Language :: English",
+    "Environment :: Console",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "pypdf>=3.0.0",
+    "pytesseract>=0.3.10", 
+    "Pillow>=10.0.0",
+    "pdf2image>=1.16.3",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "pytest-mock>=3.0.0",
+    "psutil>=5.9.0",
+    "coverage>=7.0.0",
+    "parameterized>=0.8.0",
+    "freezegun>=1.2.0",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-mock>=3.10.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+    "isort>=5.0.0",
+]
+performance = [
+    "psutil>=5.9.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/example/pdf-splitter"
+Repository = "https://github.com/example/pdf-splitter.git"
+Issues = "https://github.com/example/pdf-splitter/issues"
+Documentation = "https://github.com/example/pdf-splitter/wiki"
+
+[project.scripts]
+pdf-splitter = "main:main"
+pdfsplit = "main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.md", "*.txt"]
+
+# Black設定（コードフォーマッター）
+[tool.black]
+line-length = 88
+target-version = ['py38', 'py39', 'py310', 'py311', 'py312']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # 除外するディレクトリ
+    \.eggs
+  | \.git
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+# MyPy設定（型チェック）
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = [
+    "pytesseract.*",
+    "pdf2image.*",
+    "pypdf.*",
+]
+ignore_missing_imports = true
+
+# Pytest設定
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-ra -q --strict-markers --strict-config"
+testpaths = ["tests"]
+markers = [
+    "slow: 時間のかかるテスト",
+    "integration: 統合テスト",
+    "e2e: エンドツーエンド(E2E)テスト",
+    "unit: 単体テスト",
+]
+
+# Coverage設定
+[tool.coverage.run]
+source = ["src"]
+branch = true
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]
+
+[tool.coverage.html]
+directory = "htmlcov"

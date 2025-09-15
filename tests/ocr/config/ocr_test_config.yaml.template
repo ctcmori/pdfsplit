@@ -1,0 +1,297 @@
+# OCRテストシステム設定ファイル
+# このファイルは、OCRテストの実行に必要な全ての設定を定義します
+
+# =============================================================================
+# 基本OCR設定
+# =============================================================================
+ocr:
+  # Tesseractコマンドパス（システムPATHにある場合は"tesseract"のみでOK）
+  tesseract_cmd: "tesseract"
+  
+  # デフォルト言語設定
+  default_language: "jpn"
+  
+  # 利用可能な言語リスト
+  available_languages:
+    - "jpn"  # 日本語
+    - "eng"  # 英語
+    - "jpn+eng"  # 日本語+英語
+  
+  # デフォルトPSM（Page Segmentation Mode）
+  default_psm_mode: 3
+  
+  # デフォルトOEM（OCR Engine Mode）
+  default_oem_mode: 1
+  
+  # デフォルトタイムアウト（秒）
+  default_timeout: 30.0
+  
+  # DPI設定（画像解析用）
+  default_dpi: 300
+
+# =============================================================================
+# OCRテスト専用設定
+# =============================================================================
+ocr_testing:
+  # テスト結果出力ディレクトリ
+  output_directory: "test_output"
+  
+  # 一時ファイルディレクトリ
+  temp_directory: "temp"
+  
+  # テスト実行後の一時ファイルクリーンアップ
+  cleanup_temp_files: true
+  
+  # 並列実行設定
+  parallel_execution:
+    enabled: false
+    max_workers: 2
+    
+  # テストタイムアウト設定
+  timeouts:
+    image_generation: 60.0
+    ocr_processing: 30.0
+    evaluation: 10.0
+    report_generation: 30.0
+  
+  # 画像生成設定
+  image_generation:
+    # デフォルト画像サイズ（ピクセル）
+    default_width: 800
+    default_height: 600
+    
+    # DPI設定
+    high_quality_dpi: 300
+    medium_quality_dpi: 150
+    low_quality_dpi: 72
+    
+    # フォント設定
+    default_font_family: "DejaVu Sans"
+    default_font_size: 12
+    
+    # ノイズ設定
+    noise_levels:
+      low: 0.1
+      medium: 0.3
+      high: 0.5
+  
+  # テストスイート設定
+  test_suites:
+    # デフォルトテストスイート
+    default:
+      name: "基本OCRテストスイート"
+      description: "OCR機能の基本的なテスト"
+      tests:
+        - test_type: "accuracy"
+          language: "japanese"
+          quality_level: "high"
+          expected_text: "これは日本語のテストです。"
+          
+        - test_type: "accuracy"
+          language: "english"
+          quality_level: "high"
+          expected_text: "This is an English test."
+          
+        - test_type: "performance"
+          language: "japanese"
+          quality_level: "medium"
+          expected_text: "性能テスト用文書"
+          
+        - test_type: "reliability"
+          language: "japanese"
+          quality_level: "low"
+          expected_text: "信頼性テスト文書"
+    
+    # 包括的テストスイート
+    comprehensive:
+      name: "包括的OCRテストスイート"
+      description: "全機能を網羅する詳細テスト"
+      tests:
+        # 日本語精度テスト
+        - test_type: "accuracy"
+          language: "japanese"
+          quality_level: "high"
+          expected_text: "高品質スキャン：こんにちは、世界！"
+          
+        - test_type: "accuracy"
+          language: "japanese"
+          quality_level: "medium"
+          expected_text: "中品質スキャン：データ処理システム"
+          
+        - test_type: "accuracy"
+          language: "japanese"
+          quality_level: "low"
+          expected_text: "低品質スキャン：文字認識技術"
+          
+        # 英語精度テスト
+        - test_type: "accuracy"
+          language: "english"
+          quality_level: "high"
+          expected_text: "High quality scan: Hello, World!"
+          
+        - test_type: "accuracy"
+          language: "english"
+          quality_level: "medium"
+          expected_text: "Medium quality scan: Data Processing System"
+          
+        - test_type: "accuracy"
+          language: "english"
+          quality_level: "low"
+          expected_text: "Low quality scan: Character Recognition Technology"
+          
+        # 性能テスト
+        - test_type: "performance"
+          language: "japanese"
+          quality_level: "high"
+          expected_text: "性能測定用の長い文書です。この文書はOCR処理の性能を測定するために使用されます。"
+          timeout: 15.0
+          
+        - test_type: "performance"
+          language: "english"
+          quality_level: "high"
+          expected_text: "This is a long document for performance measurement. This document is used to measure OCR processing performance."
+          timeout: 15.0
+          
+        # 信頼性テスト
+        - test_type: "reliability"
+          language: "japanese"
+          quality_level: "low"
+          expected_text: "信頼性確認用ノイズ文書"
+          
+        - test_type: "reliability"
+          language: "english"
+          quality_level: "low"
+          expected_text: "Noisy document for reliability check"
+
+# =============================================================================
+# レポート生成設定
+# =============================================================================
+reporting:
+  # デフォルトレポート形式
+  default_formats:
+    - "html"
+    - "json"
+  
+  # HTML レポート設定
+  html:
+    template_name: "default"
+    include_charts: true
+    chart_library: "matplotlib"
+    responsive_design: true
+    
+  # JSON レポート設定
+  json:
+    pretty_print: true
+    include_metadata: true
+    
+  # CSV レポート設定
+  csv:
+    encoding: "utf-8"
+    delimiter: ","
+    include_headers: true
+  
+  # チャート設定
+  charts:
+    figure_size: [10, 6]
+    dpi: 100
+    style: "seaborn"
+    colors: ["#2E86AB", "#A23B72", "#F18F01", "#C73E1D"]
+
+# =============================================================================
+# ログ設定
+# =============================================================================
+logging:
+  # ログレベル
+  level: "INFO"
+  
+  # ログファイル設定
+  file_logging:
+    enabled: true
+    log_file: "logs/ocr_test.log"
+    max_file_size: "10MB"
+    backup_count: 5
+    
+  # コンソール出力設定
+  console_logging:
+    enabled: true
+    colored_output: true
+    
+  # ログ形式
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  date_format: "%Y-%m-%d %H:%M:%S"
+  
+  # 特定モジュールのログレベル
+  module_levels:
+    "tests.ocr.generators": "DEBUG"
+    "tests.ocr.executors": "INFO"
+    "tests.ocr.evaluators": "INFO"
+    "tests.ocr.reporters": "INFO"
+
+# =============================================================================
+# 環境検証設定
+# =============================================================================
+validation:
+  # 必須コンポーネント
+  required_components:
+    - tesseract
+    - python_dependencies
+    
+  # Python依存関係
+  python_dependencies:
+    required:
+      - "Pillow"
+      - "pytest"
+    optional:
+      - "reportlab"
+      - "pdf2image"
+      - "matplotlib"
+      - "rich"
+      
+  # システム要件
+  system_requirements:
+    min_memory_mb: 512
+    min_disk_space_mb: 100
+    
+  # Tesseract検証
+  tesseract_validation:
+    check_version: true
+    min_version: "4.0.0"
+    check_language_packs: true
+    required_languages: ["jpn", "eng"]
+
+# =============================================================================
+# デバッグ設定
+# =============================================================================
+debug:
+  # デバッグモード
+  enabled: false
+  
+  # 中間ファイル保存
+  save_intermediate_files: false
+  
+  # 詳細ログ出力
+  verbose_logging: false
+  
+  # テスト実行時の詳細出力
+  detailed_test_output: false
+  
+  # パフォーマンス監視
+  performance_monitoring: false
+
+# =============================================================================
+# カスタマイズ設定
+# =============================================================================
+customization:
+  # カスタムテストタイプ（拡張用）
+  custom_test_types: {}
+  
+  # カスタム品質レベル（拡張用）
+  custom_quality_levels: {}
+  
+  # カスタム評価指標（拡張用）
+  custom_evaluation_metrics: {}
+  
+  # プラグイン設定（将来の拡張用）
+  plugins:
+    enabled: []
+    search_paths: []

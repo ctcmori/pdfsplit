@@ -1,0 +1,46 @@
+# PDF分割アプリケーション - 依存関係一覧
+# ================================================
+
+# PDF処理ライブラリ
+# pypdf: PDFファイルの読み込み、テキスト抽出、ページ分割に使用
+pypdf>=6.0.0
+
+# OCR（光学文字認識）関連
+# pytesseract: Tesseract OCRエンジンのPythonラッパー
+# ※注意: Tesseract OCRエンジン本体の別途インストールが必要
+pytesseract>=0.3.13
+
+# 画像処理ライブラリ
+# Pillow: OCR前の画像前処理、PDF画像変換に使用
+Pillow>=11.3.0
+
+# PDF画像変換（OCR用）
+# pdf2image: PDFページを画像に変換してOCR処理を行う
+# ※注意: Popplerライブラリの別途インストールが必要
+pdf2image>=1.17.0
+
+# 画像処理・コンピュータビジョン
+# opencv-python: 画像品質評価、前処理に使用
+opencv-python>=4.12.0
+
+# 数値計算
+# numpy: 画像データの数値処理に使用
+numpy>=2.2.0
+
+# PDFファイル生成（テスト用）
+# reportlab: テスト用PDFファイル生成に使用
+reportlab>=4.4.0
+
+# 設定・ユーティリティ
+# charset-normalizer: 文字エンコーディング検出
+charset-normalizer>=3.4.0
+
+# colorama: クロスプラットフォーム対応の色付きコンソール出力
+colorama>=0.4.6
+
+# パッケージング用
+# setuptools: Pythonパッケージングツール
+setuptools>=80.0.0
+
+# wheel: パッケージ配布用
+wheel>=0.45.0

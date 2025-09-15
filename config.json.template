@@ -1,0 +1,92 @@
+{
+  "_説明": "PDF分割アプリケーション設定ファイル",
+  "_作成日": "2024年9月11日",
+  "_このファイルをconfig.jsonとしてコピーし、環境に合わせて設定を変更してください": "",
+  
+  "folders": {
+    "_説明": "入力・出力フォルダの設定",
+    "input_directory": "./input",
+    "output_directory": "./output",
+    "_input_directory_説明": "PDFファイルが格納されているフォルダのパス（相対パスまたは絶対パス）",
+    "_output_directory_説明": "分割されたPDFファイルを保存するフォルダのパス（自動作成されます）"
+  },
+  
+  "processing": {
+    "_説明": "PDF処理に関する設定",
+    "split_marker_pattern": "@分割区切りページ:(.+)",
+    "enable_ocr": true,
+    "ocr_languages": ["jpn", "eng"],
+    "max_file_size_mb": 100,
+    "cache_enabled": true,
+    "_split_marker_pattern_説明": "分割マーカーを検索する正規表現パターン",
+    "_enable_ocr_説明": "スキャン画像からテキストを抽出するOCR機能を有効にするか",
+    "_ocr_languages_説明": "OCRで使用する言語（jpn: 日本語, eng: 英語）",
+    "_max_file_size_mb_説明": "処理可能な最大ファイルサイズ（メガバイト）",
+    "_cache_enabled_説明": "処理結果のキャッシュを有効にするか（大きなファイルの再処理時に高速化）"
+  },
+  
+  "ocr": {
+    "_説明": "OCR（文字認識）エンジンの設定",
+    "tesseract_path": "",
+    "_tesseract_path_説明": "Tesseract実行ファイルのフルパス。空文字列の場合はPATH環境変数から検索",
+    "_tesseract_path_example": "C:\\Program Files\\Tesseract-OCR\\tesseract.exe",
+    "poppler_path": "",
+    "_poppler_path_説明": "Popplerライブラリのbinディレクトリのフルパス。空文字列の場合はPATH環境変数から検索",
+    "_poppler_path_example": "C:\\Dev\\poppler-25.07.0\\Library\\bin",
+    "language": "jpn+eng",
+    "_available_languages": ["jpn", "eng", "jpn+eng"],
+    "_language_説明": "OCR処理で使用する言語。日本語+英語の組み合わせを推奨",
+    "timeout_seconds": 30,
+    "_timeout_説明": "OCR処理のタイムアウト時間（秒）",
+    "preprocess_images": true,
+    "_preprocess_説明": "OCR精度向上のための画像前処理を有効にするか",
+    "confidence_threshold": 50,
+    "_confidence_threshold_説明": "OCR結果の信頼度閾値（0-100、低いほど多くのテキストを認識）"
+  },
+  
+  "logging": {
+    "_説明": "ログ出力に関する設定",
+    "level": "INFO",
+    "console_output": true,
+    "file_output": true,
+    "log_directory": "./logs",
+    "max_log_files": 10,
+    "max_log_size_mb": 10,
+    "_level_説明": "ログレベル（DEBUG, INFO, WARNING, ERROR）",
+    "_console_output_説明": "コンソールへのログ出力を有効にするか",
+    "_file_output_説明": "ファイルへのログ出力を有効にするか",
+    "_log_directory_説明": "ログファイルを保存するディレクトリ",
+    "_max_log_files_説明": "保持する最大ログファイル数（古いファイルは自動削除）",
+    "_max_log_size_mb_説明": "ログファイルの最大サイズ（ローテーション実行）"
+  },
+  
+  "file_management": {
+    "_説明": "ファイル管理に関する設定",
+    "duplicate_handling": "rename",
+    "filename_sanitization": true,
+    "create_backup": false,
+    "_duplicate_handling_説明": "重複ファイル名の処理方法（rename: 連番追加, overwrite: 上書き, skip: スキップ）",
+    "_filename_sanitization_説明": "ファイル名の不正文字を自動修正するか",
+    "_create_backup_説明": "元のPDFファイルのバックアップを作成するか"
+  },
+  
+  "_使用例": {
+    "_基本的な使用方法": [
+      "1. inputフォルダにPDFファイルを配置",
+      "2. PDFファイル内に '@分割区切りページ:ファイル名' のマーカーを配置",
+      "3. python main.py を実行",
+      "4. outputフォルダに分割されたPDFファイルが作成される"
+    ],
+    "_分割マーカーの例": [
+      "@分割区切りページ:契約書_田中太郎",
+      "@分割区切りページ:請求書_2024年9月",
+      "@分割区切りページ:報告書_第1四半期"
+    ],
+    "_コマンドラインオプション": [
+      "python main.py                    # 通常実行",
+      "python main.py -v                 # 詳細ログ出力",
+      "python main.py --dry-run          # 処理予定表示のみ",
+      "python main.py -c custom.json     # カスタム設定ファイル使用"
+    ]
+  }
+}
