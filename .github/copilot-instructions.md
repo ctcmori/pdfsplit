@@ -43,7 +43,6 @@
 ## プロジェクト固有のルール・パターン
 - 仕様書・設計書・タスク書はすべてSpec Workflow MCPで管理し、日本語で作成
 - 新規開発は必ずワークフローに従い、ダッシュボード承認を取得
-- AIエージェントは、`.github/instructions/general.instructions.md`の手順を厳密に守ること
 
 ## 例：新機能追加のAIエージェント手順
 1. `mcp_spec-workflow_spec-workflow-guide` を実行し、ワークフロー指示確認

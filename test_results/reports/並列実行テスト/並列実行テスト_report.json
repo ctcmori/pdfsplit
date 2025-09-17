@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "generated_at": "2025-09-15T21:59:42.004041",
+    "generated_at": "2025-09-17T09:31:00.419619",
     "suite_name": "並列実行テスト",
     "total_tests": 4,
     "generator_version": "1.0.0"
@@ -35,18 +35,18 @@
       "low_confidence_count": 0
     },
     "performance": {
-      "mean_execution_time": 3.8743019104003906e-05,
-      "median_execution_time": 3.826618194580078e-05,
-      "std_execution_time": 9.00641764045911e-06,
-      "min_execution_time": 3.0040740966796875e-05,
-      "max_execution_time": 4.839897155761719e-05,
-      "throughput_per_second": 25811.10153846154,
+      "mean_execution_time": 2.7418136596679688e-05,
+      "median_execution_time": 2.574920654296875e-05,
+      "std_execution_time": 4.5362228370762935e-06,
+      "min_execution_time": 2.4080276489257812e-05,
+      "max_execution_time": 3.409385681152344e-05,
+      "throughput_per_second": 36472.208695652174,
       "memory_usage_stats": {
-        "mean": 148.412109375,
-        "median": 148.419921875,
-        "std": 0.02966350455701697,
-        "min": 148.37109375,
-        "max": 148.4375
+        "mean": 154.82421875,
+        "median": 154.830078125,
+        "std": 0.029057179172423696,
+        "min": 154.78515625,
+        "max": 154.8515625
       }
     },
     "quality_impact": {
@@ -62,13 +62,13 @@
     "failed_tests": 0,
     "success_rate": 1.0,
     "average_accuracy": 0.0,
-    "average_execution_time": 3.8743019104003906e-05,
-    "total_execution_time": 0.00015497207641601562
+    "average_execution_time": 2.7418136596679688e-05,
+    "total_execution_time": 0.00010967254638671875
   },
   "raw_data": {
     "test_results": [
       {
-        "test_id": "accuracy_medium_default_1757941181726",
+        "test_id": "accuracy_medium_default_1758069059895",
         "config": {
           "test_type": "accuracy",
           "image_quality": "medium",
@@ -78,13 +78,13 @@
         },
         "accuracy": 0.0,
         "confidence": 0.92,
-        "execution_time": 3.218650817871094e-05,
-        "memory_usage": 148.4296875,
+        "execution_time": 2.6226043701171875e-05,
+        "memory_usage": 154.8203125,
         "error_message": null,
-        "timestamp": 1757941181.7265515
+        "timestamp": 1758069059.895253
       },
       {
-        "test_id": "accuracy_medium_default_1757941181725",
+        "test_id": "accuracy_medium_default_1758069059895",
         "config": {
           "test_type": "accuracy",
           "image_quality": "medium",
@@ -94,13 +94,13 @@
         },
         "accuracy": 0.0,
         "confidence": 0.92,
-        "execution_time": 4.4345855712890625e-05,
-        "memory_usage": 148.41015625,
+        "execution_time": 2.5272369384765625e-05,
+        "memory_usage": 154.83984375,
         "error_message": null,
-        "timestamp": 1757941181.7262132
+        "timestamp": 1758069059.8954687
       },
       {
-        "test_id": "accuracy_medium_default_1757941181723",
+        "test_id": "accuracy_medium_default_1758069059894",
         "config": {
           "test_type": "accuracy",
           "image_quality": "medium",
@@ -110,13 +110,13 @@
         },
         "accuracy": 0.0,
         "confidence": 0.92,
-        "execution_time": 4.839897155761719e-05,
-        "memory_usage": 148.37109375,
+        "execution_time": 3.409385681152344e-05,
+        "memory_usage": 154.78515625,
         "error_message": null,
-        "timestamp": 1757941181.7249467
+        "timestamp": 1758069059.8947136
       },
       {
-        "test_id": "accuracy_medium_default_1757941181727",
+        "test_id": "accuracy_medium_default_1758069059895",
         "config": {
           "test_type": "accuracy",
           "image_quality": "medium",
@@ -126,40 +126,40 @@
         },
         "accuracy": 0.0,
         "confidence": 0.92,
-        "execution_time": 3.0040740966796875e-05,
-        "memory_usage": 148.4375,
+        "execution_time": 2.4080276489257812e-05,
+        "memory_usage": 154.8515625,
         "error_message": null,
-        "timestamp": 1757941181.7273924
+        "timestamp": 1758069059.8960576
       }
     ]
   },
   "results": [
     {
-      "test_id": "accuracy_medium_default_1757941181726",
+      "test_id": "accuracy_medium_default_1758069059895",
       "accuracy": 0.0,
       "confidence": 0.92,
-      "execution_time": 3.218650817871094e-05,
+      "execution_time": 2.6226043701171875e-05,
       "status": true
     },
     {
-      "test_id": "accuracy_medium_default_1757941181725",
+      "test_id": "accuracy_medium_default_1758069059895",
       "accuracy": 0.0,
       "confidence": 0.92,
-      "execution_time": 4.4345855712890625e-05,
+      "execution_time": 2.5272369384765625e-05,
       "status": true
     },
     {
-      "test_id": "accuracy_medium_default_1757941181723",
+      "test_id": "accuracy_medium_default_1758069059894",
       "accuracy": 0.0,
       "confidence": 0.92,
-      "execution_time": 4.839897155761719e-05,
+      "execution_time": 3.409385681152344e-05,
       "status": true
     },
     {
-      "test_id": "accuracy_medium_default_1757941181727",
+      "test_id": "accuracy_medium_default_1758069059895",
       "accuracy": 0.0,
       "confidence": 0.92,
-      "execution_time": 3.0040740966796875e-05,
+      "execution_time": 2.4080276489257812e-05,
       "status": true
     }
   ]

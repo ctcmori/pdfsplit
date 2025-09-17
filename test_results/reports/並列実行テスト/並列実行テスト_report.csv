@@ -1,5 +1,5 @@
 test_id,test_type,image_quality,processing_mode,accuracy,confidence,execution_time,memory_usage,error_message,timestamp,language,timeout
-accuracy_medium_default_1757941181726,accuracy,medium,default,,,3.218650817871094e-05,148.4296875,,2025-09-15T21:59:41.726552,OCRLanguage.JAPANESE,30.0
-accuracy_medium_default_1757941181725,accuracy,medium,default,,,4.4345855712890625e-05,148.41015625,,2025-09-15T21:59:41.726213,OCRLanguage.JAPANESE,30.0
-accuracy_medium_default_1757941181723,accuracy,medium,default,,,4.839897155761719e-05,148.37109375,,2025-09-15T21:59:41.724947,OCRLanguage.JAPANESE,30.0
-accuracy_medium_default_1757941181727,accuracy,medium,default,,,3.0040740966796875e-05,148.4375,,2025-09-15T21:59:41.727392,OCRLanguage.JAPANESE,30.0
+accuracy_medium_default_1758069059895,accuracy,medium,default,,,2.6226043701171875e-05,154.8203125,,2025-09-17T09:30:59.895253,OCRLanguage.JAPANESE,30.0
+accuracy_medium_default_1758069059895,accuracy,medium,default,,,2.5272369384765625e-05,154.83984375,,2025-09-17T09:30:59.895469,OCRLanguage.JAPANESE,30.0
+accuracy_medium_default_1758069059894,accuracy,medium,default,,,3.409385681152344e-05,154.78515625,,2025-09-17T09:30:59.894714,OCRLanguage.JAPANESE,30.0
+accuracy_medium_default_1758069059895,accuracy,medium,default,,,2.4080276489257812e-05,154.8515625,,2025-09-17T09:30:59.896058,OCRLanguage.JAPANESE,30.0

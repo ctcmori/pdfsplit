@@ -417,7 +417,6 @@ class EnhancedOCREngine:
                 enhanced_result = OCRResult(
                     text=fallback_result.final_text,
                     confidence=fallback_result.final_confidence,
-                    success=True,
                     processing_time=time.time() - start_time,
                     language=self.base_engine.language,
                     preprocessed=True
@@ -548,7 +547,6 @@ class EnhancedOCREngine:
                 enhanced_result = OCRResult(
                     text=fallback_result.final_text,
                     confidence=fallback_result.final_confidence,
-                    success=True,
                     processing_time=time.time() - start_time,
                     language=self.base_engine.language,
                     preprocessed=True
